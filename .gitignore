@@ -40,8 +40,9 @@ env/
 .DS_Store
 Thumbs.db
 
-# Local data (DB created at runtime with seed data)
+# Local data (DBs created at runtime)
 data/bookings.db
+data/memory.db
 
 # Testing
 .pytest_cache/

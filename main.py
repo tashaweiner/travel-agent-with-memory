@@ -4,6 +4,7 @@ import sys
 
 from src.config import config
 from src.agents import TravelAgent, AgentFactory
+from src.memory import summarize_and_store
 
 
 def print_welcome():
@@ -61,9 +62,17 @@ def main():
     # Print welcome message
     print_welcome()
     
-    # Main conversation loop
+    # Main conversation loop; buffer turns for session summarization on exit
     session_id = "cli-session"
-    
+    conversation_turns: list[dict] = []
+
+    def _summarize_on_exit() -> None:
+        """Summarize conversation and store as last_session_summary; ignore errors."""
+        try:
+            summarize_and_store(session_id, conversation_turns)
+        except Exception:
+            pass  # Exit cleanly even if summarization fails
+
     while True:
         try:
             # Get user input
@@ -73,6 +82,7 @@ def main():
             if not user_input:
                 continue
             if user_input.lower() in ["quit", "exit", "bye", "q"]:
+                _summarize_on_exit()
                 print("\nTravel Agent: Thank you for using Travel Agent AI!")
                 print("Have a wonderful trip! ✈️\n")
                 break
@@ -82,8 +92,12 @@ def main():
             response = TravelAgent.get_response(user_input, session_id=session_id)
             print(response)
             print()
+            # Buffer turns for session summarization on exit
+            conversation_turns.append({"role": "user", "content": user_input})
+            conversation_turns.append({"role": "assistant", "content": response})
             
         except KeyboardInterrupt:
+            _summarize_on_exit()
             print("\n\nTravel Agent: Goodbye! Safe travels! ✈️\n")
             break
         except Exception as e:

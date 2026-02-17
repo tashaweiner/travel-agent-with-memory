@@ -16,6 +16,7 @@ from langgraph.checkpoint.memory import MemorySaver
 from src.config import config
 from src.prompts import get_agent_prompt
 from src.tools import get_tools_by_agent_type
+from src.data_stores.memory_store import get_session_summary
 
 
 # Valid agent types — add more here when you add new agents (e.g. "hotels", "cars")
@@ -128,12 +129,17 @@ class AgentFactory:
             return f"Configuration error: {str(e)}"
 
         messages: List[BaseMessage] = _build_message_history(conversation_history)
-        # Append session_id so the agent can pass it to user-profile/bookings tools for returning users
-        message_with_session = (
-            message + f"\n\n[System: session_id for this conversation is \"{session_id}\". "
+        # Inject previous session summary if available, then session_id hint for tools
+        session_summary = get_session_summary(session_id)
+        session_hint_parts = []
+        if session_summary:
+            session_hint_parts.append(f"Previous session summary: {session_summary}.")
+        session_hint_parts.append(
+            f"session_id for this conversation is \"{session_id}\". "
             "Use this session_id when the user asks for 'my' profile, 'my' bookings, 'my' spending, "
-            "or when storing/recalling facts with store_fact and recall_facts.]"
+            "or when storing/recalling facts with store_fact and recall_facts."
         )
+        message_with_session = message + "\n\n[System: " + " ".join(session_hint_parts) + "]"
         messages.append(HumanMessage(content=message_with_session))
 
         config_dict = {"configurable": {"thread_id": session_id}}

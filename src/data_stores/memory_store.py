@@ -1,8 +1,7 @@
 """
 Memory layer for the travel agent: store and recall facts per session.
 
-Uses a help_desk-style table (like Message: ticket_id/role/content) with
-session_id as scope. Table lives in data/memory.db (decoupled from bookings).
+Uses a help_desk-style table (session_id, key, content) in data/memory.db.
 """
 
 import sqlite3
