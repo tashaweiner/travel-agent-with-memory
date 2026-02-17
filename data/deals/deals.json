@@ -1,0 +1,56 @@
+[
+  {
+    "id": "deal_001",
+    "route": "JFK-LAX",
+    "title": "New York to Los Angeles Flash Sale",
+    "description": "Save up to 25% on select non-stop flights. Limited availability.",
+    "discount_percent": 25,
+    "valid_until": "2026-03-31",
+    "airlines": ["American", "Delta", "United"]
+  },
+  {
+    "id": "deal_002",
+    "route": "LAX-SFO",
+    "title": "West Coast Hopper",
+    "description": "One-way from $79 on morning and evening flights.",
+    "discount_percent": 0,
+    "valid_until": "2026-04-15",
+    "airlines": ["United", "Alaska", "Southwest"]
+  },
+  {
+    "id": "deal_003",
+    "route": "ORD-DEN",
+    "title": "Chicago to Denver Spring Promo",
+    "description": "20% off economy when you book 14 days in advance.",
+    "discount_percent": 20,
+    "valid_until": "2026-05-01",
+    "airlines": ["United", "Southwest", "Frontier"]
+  },
+  {
+    "id": "deal_004",
+    "route": "SFO-JFK",
+    "title": "Cross-Country Business Saver",
+    "description": "Business class upgrades at 15% off for red-eye flights.",
+    "discount_percent": 15,
+    "valid_until": "2026-03-20",
+    "airlines": ["United", "American", "JetBlue"]
+  },
+  {
+    "id": "deal_005",
+    "route": "MIA-ATL",
+    "title": "Southeast Getaway",
+    "description": "Weekend special: round-trip from $149. Book by Friday.",
+    "discount_percent": 0,
+    "valid_until": "2026-02-28",
+    "airlines": ["Delta", "Southwest", "Spirit"]
+  },
+  {
+    "id": "deal_006",
+    "route": "BOS-SEA",
+    "title": "Boston to Seattle Early Bird",
+    "description": "Save 18% on flights departing before 10 AM.",
+    "discount_percent": 18,
+    "valid_until": "2026-04-30",
+    "airlines": ["Alaska", "Delta", "JetBlue"]
+  }
+]
